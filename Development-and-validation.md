@@ -11,7 +11,7 @@
 | `assets` JSON | Manifest/documentation updates | Editing a manifest does not automatically change DLL behavior |
 | `Project Cars.mod` | FCS database changes | Requires compatible FCS, exact IDs, and live checks |
 | Legacy DLL/PDB | Metadata inspection | Original native source/build project is absent; uploaded PDB is non-matching |
-| `remake` on development branches | Original catalog and vehicle-domain C++ source | Standalone core; no live game objects, fitting UI or driving yet |
+| `remake` on `main` | Original catalog/vehicle core and opt-in lifecycle C++ source | Development only; no frame adoption, fitting UI or driving yet |
 | Mesh/collision/texture assets | Runtime asset inspection | Original Blender/export/build tools are absent |
 
 The original upload contained no native build, unit-test, or shader-test
@@ -20,13 +20,14 @@ it does not rebuild the old DLL.
 
 ## Source-remake development
 
-The [published development core](https://github.com/Atlasroar/Project-Cars/tree/5bbb16b49d20c252fb4381d0c12f3e5814a46c38/remake)
+The [development source on main](https://github.com/Atlasroar/Project-Cars/tree/main/remake)
 implements the catalog grammar, validated vehicle/part-stock state, atomic
 fitting exchanges, typed fuel accounting, and strictly versioned
-`projectcars-remake-vehicle 1` stream serialization.
+`projectcars-remake-vehicle 1` stream serialization. It also contains the
+default-disabled observational native lifecycle probe.
 
-On the `atlasroar-vehicle-domain-model` feature branch, with the external
-dependencies prepared as documented in `remake\README.md`, run from the root:
+On `main`, with the external dependencies prepared as documented in
+`remake\README.md`, run from the root:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\remake\build.ps1
@@ -41,9 +42,11 @@ stay in ignored `out\remake`; registration examples remain inactive.
 **This is not playable and is not live-game verification.** The core's stock
 model is not Kenshi inventory, mechanical readiness is not a boarded driver,
 and its save stream is not a native game save or legacy-save migration.
-Native lifecycle integration is the next gated step. No real SDK/plugin was
-loaded outside Kenshi to simulate a passing host test, and the installed mod,
-root old-DLL registration and `main` remain unchanged.
+The lifecycle probe requires a strict, explicit DLL-local opt-in; rebuilding
+does not enable its hooks. Its code gate is complete, but controlled real-host
+startup/reset/load/coexistence acceptance remains pending before frame
+adoption. No real SDK/plugin was loaded outside Kenshi to simulate a passing
+host test. The installed mod and root old-DLL registration remain unchanged.
 
 ## Package inspection
 

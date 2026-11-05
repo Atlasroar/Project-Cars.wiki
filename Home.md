@@ -10,16 +10,17 @@ Documentation was prepared November 5, 2026.
 
 ## Source-backed remake
 
-An original GPLv3-only source remake is now available on the
-[vehicle-domain-model development branch](https://github.com/Atlasroar/Project-Cars/tree/atlasroar-vehicle-domain-model/remake).
+An original GPLv3-only source remake is now merged into
+[`main`](https://github.com/Atlasroar/Project-Cars/tree/main/remake).
 It includes a pinned VC100 native build, catalog parser, standalone vehicle
-state/fitting/fuel model, and strict versioned remake serialization. It does
-not recover the source for the old DLL or provide live vehicle gameplay yet.
+state/fitting/fuel model, strict versioned remake serialization, and a
+default-off native lifecycle observation probe. It does not recover the
+source for the old DLL or provide live vehicle gameplay yet.
 See [Development and validation](Development-and-validation).
 
 These feature pages still describe the archived **0.8.16 package evidence**,
-not completed remake functionality. The installed mod and `main` have not been
-replaced by the development runtime.
+not completed remake functionality. Development source is in `main`, but the
+default old-DLL registration and installed mod remain unchanged.
 
 ## Start here
 
@@ -66,7 +67,7 @@ corresponding source for the native binaries is not supplied. The V8 audio
 manifest does not identify an author or license. See [Licensing](Licensing)
 before redistributing the package.
 
-The original `(2)` copies remain archived in Git history. The development
-branches remove 382 byte-identical, unreferenced copies while retaining
+The original `(2)` copies remain archived in Git history. `main` now removes
+382 byte-identical, unreferenced copies while retaining
 canonical assets, backups, caches, and logs. Archive files are not additional
 plugins to enable.
