@@ -10,11 +10,40 @@
 | `materials` | Material definitions and texture references | Test in the compatible rendering pipeline |
 | `assets` JSON | Manifest/documentation updates | Editing a manifest does not automatically change DLL behavior |
 | `Project Cars.mod` | FCS database changes | Requires compatible FCS, exact IDs, and live checks |
-| DLL/PDB | Metadata inspection | Native source/build project is absent; PDB is non-matching |
+| Legacy DLL/PDB | Metadata inspection | Original native source/build project is absent; uploaded PDB is non-matching |
+| `remake` on development branches | Original catalog and vehicle-domain C++ source | Standalone core; no live game objects, fitting UI or driving yet |
 | Mesh/collision/texture assets | Runtime asset inspection | Original Blender/export/build tools are absent |
 
-There is no native build, unit-test, or shader-test harness in the upload.
-No C++ build instructions are invented here.
+The original upload contained no native build, unit-test, or shader-test
+harness. New native source/build tooling now exists for the separate remake;
+it does not rebuild the old DLL.
+
+## Source-remake development
+
+The [published development core](https://github.com/Atlasroar/Project-Cars/tree/5bbb16b49d20c252fb4381d0c12f3e5814a46c38/remake)
+implements the catalog grammar, validated vehicle/part-stock state, atomic
+fitting exchanges, typed fuel accounting, and strictly versioned
+`projectcars-remake-vehicle 1` stream serialization.
+
+On the `atlasroar-vehicle-domain-model` feature branch, with the external
+dependencies prepared as documented in `remake\README.md`, run from the root:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\remake\build.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\remake\verify-artifacts.ps1
+```
+
+The build uses the pinned VC100 x64 Release ABI and matched KenshiLib
+headers/import-library/runtime/RVA unit, runs standalone native core checks,
+and verifies actual PE imports/exports and DLL/PDB identity. Generated files
+stay in ignored `out\remake`; registration examples remain inactive.
+
+**This is not playable and is not live-game verification.** The core's stock
+model is not Kenshi inventory, mechanical readiness is not a boarded driver,
+and its save stream is not a native game save or legacy-save migration.
+Native lifecycle integration is the next gated step. No real SDK/plugin was
+loaded outside Kenshi to simulate a passing host test, and the installed mod,
+root old-DLL registration and `main` remain unchanged.
 
 ## Package inspection
 
@@ -85,6 +114,10 @@ build project, dependency/SDK instructions, required generation/build scripts,
 matching debug symbols, and release verification for the distributed DLL.
 Asset editing additionally needs the relevant licensed authoring sources and
 export/cook tools.
+
+The new development DLL has its own source/build tooling and paired symbols.
+That does not supply the old DLL's source or complete the pending native
+gameplay, live-host and release gates for a source-backed replacement.
 
 GPLv3's corresponding-source requirements and the unidentified V8 audio rights
 remain unresolved; see [Licensing](Licensing).

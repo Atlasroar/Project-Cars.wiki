@@ -8,6 +8,19 @@ This wiki describes the 764-file package imported in
 The current DLL identifies itself as **0.8.16**, built September 15, 2026.
 Documentation was prepared November 5, 2026.
 
+## Source-backed remake
+
+An original GPLv3-only source remake is now available on the
+[vehicle-domain-model development branch](https://github.com/Atlasroar/Project-Cars/tree/atlasroar-vehicle-domain-model/remake).
+It includes a pinned VC100 native build, catalog parser, standalone vehicle
+state/fitting/fuel model, and strict versioned remake serialization. It does
+not recover the source for the old DLL or provide live vehicle gameplay yet.
+See [Development and validation](Development-and-validation).
+
+These feature pages still describe the archived **0.8.16 package evidence**,
+not completed remake functionality. The installed mod and `main` have not been
+replaced by the development runtime.
+
 ## Start here
 
 | Topic | Page |
@@ -44,13 +57,16 @@ No feature is labeled live-tested by this wiki.
 
 ## Source and license limits
 
-The native C++ source, build project, and authoring scripts are absent.
-The PDB is not source. The HLSL shader files are actual editable source.
+The original DLL's C++ source/build project and asset-authoring scripts remain
+absent. The new partial remake is separate original source, not corresponding
+source for that DLL. The uploaded PDB is not source; the HLSL shader files are.
 
 Original Project Cars contributions are declared GPLv3-only, but complete
 corresponding source for the native binaries is not supplied. The V8 audio
 manifest does not identify an author or license. See [Licensing](Licensing)
 before redistributing the package.
 
-The preserved `(2)` files, backups, caches, and logs are archive material,
-not additional plugins to enable.
+The original `(2)` copies remain archived in Git history. The development
+branches remove 382 byte-identical, unreferenced copies while retaining
+canonical assets, backups, caches, and logs. Archive files are not additional
+plugins to enable.
