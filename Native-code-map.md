@@ -81,9 +81,11 @@ The real source code included in the upload is the HLSL under `shaders`.
 Material scripts and the text catalog are also editable configuration.
 The binary mod must be edited through FCS.
 
-There are no documented C++ compile/test commands because the necessary
-source/build files are absent. Do not confuse DLL disassembly, symbols, or
-configuration with a recovered Corresponding Source release.
+Recovered original 0.8.19 C++ source and build commands are now preserved under
+[`original`](https://github.com/Atlasroar/Project-Cars/tree/main/original);
+see [Development and validation](Development-and-validation). This historical
+PDB map remains a non-matching-build map, not a verified call graph for the
+recovered revision or proof of packaged-binary Corresponding Source.
 
 ## Reproducing basic inspection
 

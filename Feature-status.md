@@ -1,5 +1,10 @@
 # Feature status
 
+This table records the historical 0.8.16 package, not current upstream status.
+Recovered 0.8.19 source is preserved separately, but matching-binary and
+live-game feature acceptance remain unproven; see
+[Development and validation](Development-and-validation).
+
 The current DLL's embedded banner is:
 
 ```text
@@ -27,7 +32,7 @@ Kenshi test was performed for this documentation.
 | Ramming, dents, and recovery | DLL wound/dent/recovery diagnostics; PDB physics types | Binary/symbol evidence; historical first-chance exception log is not a current safety guarantee |
 | Wheel/track marks and blood pickup | Editable trail shader and native feature/fallback messages | Binary/source-evidenced; unsupported blood contract retains ordinary marks |
 | V8 engine/vehicle audio | 25 canonical WAV samples, manifest, DLL sample names | Packaged; author/license are unknown and playback is not live-verified |
-| Save/load of fitted state | Queue, dynamics, inventory, dent, and turret diagnostics | Binary-evidenced; exact serialization contract is not available as source |
+| Save/load of fitted state | Queue, dynamics, inventory, dent, and turret diagnostics | Binary-evidenced; recovered 0.8.19 persistence source exists, but matching 0.8.16 serialization/compatibility is unproven |
 
 ## Why older notes disagree
 

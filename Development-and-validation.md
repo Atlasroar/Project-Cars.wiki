@@ -1,5 +1,36 @@
 # Development and validation
 
+**Archived development record:** the original author has returned.
+Ongoing development belongs at
+[Teirdalin/Project-Cars](https://github.com/Teirdalin/Project-Cars);
+current releases are linked on the
+[Steam Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3801477897).
+The commands and unresolved gates below document this archive, not an active
+release roadmap.
+
+## Recovered original-source build
+
+[`original`](https://github.com/Atlasroar/Project-Cars/tree/main/original)
+preserves the complete 80-file 0.8.19 snapshot at upstream commit
+`740a9961c2ae47c75013fab5402189abca459354`, with license/attribution and
+Git blob/SHA256 provenance. All ten translation units compiled and linked
+with the actual pinned VC100 x64/SDK 7.1/KenshiLib 0.5.0 and external
+Boost/Ogre/MyGUI inputs. The sole C++ void plugin export and matching DLL/PDB
+identity were inspected without loading a native binary.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\original\build.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\original\tests.ps1
+```
+
+Outputs remain inactive under ignored `out\original`. Wrapper checks reject
+source/helper/dependency drift; they are not gameplay tests. Sixteen xsmall
+bike/quad meshes and newer FCS bindings remain unresolved. Raw ABI assumptions,
+missing supporting documents and audio rights require resolution before
+activation or distribution. RE_Kenshi/KenshiLib safety contracts remain
+authoritative; deviations require explicit approval after maintainer/expert
+consultation. Neither build success nor source availability waives that rule.
+
 ## Editable surfaces
 
 | Surface | Suitable work | Limits |
@@ -10,7 +41,8 @@
 | `materials` | Material definitions and texture references | Test in the compatible rendering pipeline |
 | `assets` JSON | Manifest/documentation updates | Editing a manifest does not automatically change DLL behavior |
 | `Project Cars.mod` | FCS database changes | Requires compatible FCS, exact IDs, and live checks |
-| Legacy DLL/PDB | Metadata inspection | Original native source/build project is absent; uploaded PDB is non-matching |
+| Legacy DLL/PDB | Metadata inspection | Recovered 0.8.19 source is available separately, but matching 0.8.16 provenance remains unproven; legacy PDB is non-matching |
+| `original` on `main` | Recovered 0.8.19 source and isolated build | Built offline only; deployment/ABI/runtime acceptance remains incomplete |
 | `remake` on `main` | Original catalog/vehicle core and opt-in lifecycle C++ source | Development only; no frame adoption, fitting UI or driving yet |
 | Mesh/collision/texture assets | Runtime asset inspection | Original Blender/export/build tools are absent |
 
@@ -18,7 +50,7 @@ The original upload contained no native build, unit-test, or shader-test
 harness. New native source/build tooling now exists for the separate remake;
 it does not rebuild the old DLL.
 
-## Source-remake development
+## Historical independent-remake development
 
 The [development source on main](https://github.com/Atlasroar/Project-Cars/tree/main/remake)
 implements the catalog grammar, validated vehicle/part-stock state, atomic
@@ -44,9 +76,12 @@ model is not Kenshi inventory, mechanical readiness is not a boarded driver,
 and its save stream is not a native game save or legacy-save migration.
 The lifecycle probe requires a strict, explicit DLL-local opt-in; rebuilding
 does not enable its hooks. Its code gate is complete, but controlled real-host
-startup/reset/load/coexistence acceptance remains pending before frame
-adoption. No real SDK/plugin was loaded outside Kenshi to simulate a passing
-host test. The installed mod and root old-DLL registration remain unchanged.
+acceptance remains incomplete. Disabled startup and partial disposable-world
+tick/reset observations were captured, but clear/shared-hook/clean-shutdown
+acceptance was not established. The later disabled load/quit control also
+encountered a first-chance access violation; its cause remains unproven.
+No real SDK/plugin was loaded outside Kenshi to simulate a passing host test.
+The canonical root old-DLL registration remains unchanged.
 
 ## Package inspection
 
@@ -118,8 +153,9 @@ matching debug symbols, and release verification for the distributed DLL.
 Asset editing additionally needs the relevant licensed authoring sources and
 export/cook tools.
 
-The new development DLL has its own source/build tooling and paired symbols.
-That does not supply the old DLL's source or complete the pending native
+Both the recovered-source build and independent remake have source/build
+tooling and paired output symbols. That does not establish matching source
+for the packaged old DLL or complete the pending native
 gameplay, live-host and release gates for a source-backed replacement.
 
 GPLv3's corresponding-source requirements and the unidentified V8 audio rights

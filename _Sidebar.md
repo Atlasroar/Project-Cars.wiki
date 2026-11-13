@@ -1,6 +1,11 @@
-## Project Cars
+## Project Cars (Archived)
 
 [Home](Home)
+
+### Author's active project
+
+- [Teirdalin/Project-Cars](https://github.com/Teirdalin/Project-Cars)
+- [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3801477897)
 
 ### Players
 

@@ -1,4 +1,11 @@
-# Project Cars
+# Project Cars (Archived)
+
+**This repository and wiki are a historical archive.** The original mod
+author, Teirdalin, has returned to the project. Follow the author's
+[GitHub repository](https://github.com/Teirdalin/Project-Cars) and
+[Steam Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3801477897)
+for ongoing development and current releases. This archive is not maintained
+as an alternative release.
 
 Project Cars is a Kenshi x64 vehicle mod combining an FCS database, a native
 runtime plugin, modular vehicle assets, and editable rendering shaders.
@@ -6,9 +13,21 @@ runtime plugin, modular vehicle assets, and editable rendering shaders.
 This wiki describes the 764-file package imported in
 [`b51293d`](https://github.com/Atlasroar/Project-Cars/commit/b51293d6c15a28081907da2c48bf4f8c4355345b).
 The current DLL identifies itself as **0.8.16**, built September 15, 2026.
-Documentation was prepared November 5, 2026.
+The original feature documentation was prepared November 5, 2026; the archive
+and recovered-source status were updated November 13, 2026.
 
-## Source-backed remake
+## Recovered original source
+
+The archive now preserves all 80 upstream files from Teirdalin/Project-Cars
+commit `740a9961c2ae47c75013fab5402189abca459354` (0.8.19), with attribution,
+source hashes and an isolated pinned VC100 x64 build under
+[`original`](https://github.com/Atlasroar/Project-Cars/tree/main/original).
+The build succeeded and its DLL/PDB pairing was inspected without loading or
+installing the plugin. This does not establish correspondence to the packaged
+0.8.16 DLL or live-game acceptance. Sixteen bike/quad meshes, newer FCS
+bindings and supporting ABI evidence remain unresolved in this archive.
+
+## Historical independent remake
 
 An original GPLv3-only source remake is now merged into
 [`main`](https://github.com/Atlasroar/Project-Cars/tree/main/remake).
@@ -36,7 +55,7 @@ default old-DLL registration and installed mod remain unchanged.
 | Actual editable HLSL source | [Shaders](Shaders) |
 | Save evidence, diagnostics, and debugging | [Persistence and debugging](Persistence-and-debugging) |
 | Contribution limits and a verification checklist | [Development and validation](Development-and-validation) |
-| GPLv3, missing source, and third-party rights | [Licensing](Licensing) |
+| GPLv3, binary correspondence, and third-party rights | [Licensing](Licensing) |
 
 ## Read the evidence labels
 
@@ -58,9 +77,11 @@ No feature is labeled live-tested by this wiki.
 
 ## Source and license limits
 
-The original DLL's C++ source/build project and asset-authoring scripts remain
-absent. The new partial remake is separate original source, not corresponding
-source for that DLL. The uploaded PDB is not source; the HLSL shader files are.
+Recovered 0.8.19 C++ source/build tooling is available under `original`;
+its correspondence to the packaged 0.8.16 DLL remains unproven.
+Asset-authoring scripts and referenced ABI evidence remain absent. The partial
+remake is separate original source, not corresponding source for that DLL.
+The uploaded legacy PDB is not source and does not match the packaged DLL.
 
 Original Project Cars contributions are declared GPLv3-only, but complete
 corresponding source for the native binaries is not supplied. The V8 audio
